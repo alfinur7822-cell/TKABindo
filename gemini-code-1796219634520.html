@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uji Coba TKA - UPT SD Negeri Sugiharjo 1 Tahun 2027</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --green-done: #16a34a;
+      --yellow-doubt: #eab308;
+      --blue-active: #0284c7;
+      --gray-empty: #e2e8f0;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= HALAMAN 1: LOGIN / IDENTITAS ================= */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px 64px 16px;
+      position: relative;
+      background: radial-gradient(circle at top, #e0f2fe 0%, #bae6fd 35%, #f1f5f9 100%);
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(2, 132, 199, 0.14);
+      padding: 32px 36px 34px 36px;
+      border-top: 6px solid #00aeef;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .logo-showcase {
+      width: 118px;
+      height: 122px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 174, 239, 0.18);
+      border: 1.5px solid #bae6fd;
+    }
+
+    .logo-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+    }
+
+    .title-header {
+      text-align: center;
+      font-family: "Arial Nova Cond", "Arial Narrow", Arial, sans-serif;
+      font-weight: bold;
+      color: #0f172a;
+      line-height: 1.28;
+      margin-bottom: 24px;
+      letter-spacing: 0.4px;
+    }
+
+    .title-header .line-1 {
+      font-size: 23px;
+      color: #0369a1;
+    }
+
+    .title-header .line-2 {
+      font-size: 22px;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .title-header .line-3 {
+      font-size: 19px;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #00aeef;
+      box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.18);
+    }
+
+    .error-alert {
+      display: none;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, #00aeef 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.93;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .creator-credit {
+      position: fixed;
+      right: 20px;
+      bottom: 14px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ================= POP-UP PETUNJUK ================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header-row img {
+      width: 42px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0369a1;
+    }
+
+    .identity-summary {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .instructions-box {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1e293b;
+      margin-bottom: 24px;
+    }
+
+    .instructions-box h4 {
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .instructions-box ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .instructions-box p.greeting {
+      font-weight: bold;
+      color: #0369a1;
+      margin-top: 8px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-start {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-start:hover {
+      background-color: #15803d;
+    }
+
+    /* ================= HALAMAN 2: TAMPILAN SOAL ================= */
+    #examScreen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .exam-topbar {
+      background: #ffffff;
+      border-bottom: 2px solid #bae6fd;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .exam-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exam-brand img {
+      width: 44px;
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .exam-brand-text {
+      font-family: "Arial Nova Cond", "Arial Narrow", Arial, sans-serif;
+      font-weight: bold;
+      font-size: 16px;
+      color: #0369a1;
+      line-height: 1.2;
+    }
+
+    .exam-status-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .student-badge {
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: #334155;
+      font-weight: bold;
+    }
+
+    .timer-box {
+      background: #e0f2fe;
+      border: 1.5px solid #7dd3fc;
+      color: #0369a1;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .timer-box.warning {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 20px;
+      flex: 1;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-panel {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .question-number-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #0369a1;
+    }
+
+    .question-type-badge {
+      font-size: 12px;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    /* Typography Soal: Arial 11pt & Sumber Arial 8pt Italic */
+    .instruction-text {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      font-style: italic;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 4px solid #00aeef;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .stimulus-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.65;
+    }
+
+    .stimulus-box p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .stimulus-box p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .stimulus-poem {
+      white-space: pre-line;
+      font-style: normal;
+      padding-left: 12px;
+      border-left: 2px solid #94a3b8;
+    }
+
+    .stimulus-source {
+      margin-top: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      font-style: italic;
+      color: #475569;
+    }
+
+    .stimulus-source a {
+      color: #0000EE;
+      text-decoration: underline;
+    }
+
+    .question-stem {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      font-weight: bold;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    /* Opsi Pilihan Ganda (Lingkaran A/B/C/D) */
+    .pg-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pg-option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .pg-option-item:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .pg-option-item.selected {
+      background: #f0f9ff;
+      border-color: #0284c7;
+    }
+
+    .pg-circle {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      font-weight: bold;
+      color: #334155;
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+
+    .pg-option-item.selected .pg-circle {
+      background-color: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .option-label-text {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      padding-top: 2px;
+    }
+
+    /* Opsi MCMA (3 Kotak Centang) */
+    .mcma-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mcma-option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .mcma-option-item:hover {
+      background: #f1f5f9;
+    }
+
+    .mcma-option-item.selected {
+      background: #f0f9ff;
+      border-color: #0284c7;
+    }
+
+    .mcma-box {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 4px;
+      border: 2px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffffff;
+      background: #ffffff;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .mcma-option-item.selected .mcma-box {
+      background-color: #0284c7;
+      border-color: #0284c7;
+    }
+
+    /* Tabel Soal Kategori (Pernyataan | Benar | Salah) */
+    .category-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+    }
+
+    .category-table th,
+    .category-table td {
+      border: 1.5px solid #94a3b8;
+      padding: 10px 12px;
+    }
+
+    .category-table th {
+      background-color: #0369a1;
+      color: #ffffff;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .category-table th:first-child {
+      text-align: left;
+    }
+
+    .category-table td.stmt-cell {
+      line-height: 1.5;
+    }
+
+    .category-table td.check-cell {
+      width: 85px;
+      text-align: center;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: background-color 0.15s;
+    }
+
+    .category-table td.check-cell:hover {
+      background-color: #f0f9ff;
+    }
+
+    .cat-check-box {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #64748b;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 15px;
+      color: #ffffff;
+      background: #ffffff;
+    }
+
+    .cat-check-box.checked {
+      background-color: #16a34a;
+      border-color: #16a34a;
+    }
+
+    /* Tombol Navigasi Bawah Soal */
+    .question-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1.5px solid #e2e8f0;
+    }
+
+    .left-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-nav:active {
+      transform: scale(0.98);
+    }
+
+    .btn-skip {
+      background-color: #64748b;
+      color: #ffffff;
+    }
+
+    .btn-doubt {
+      background-color: var(--yellow-doubt);
+      color: #0f172a;
+    }
+
+    .btn-doubt.active {
+      outline: 3px solid #854d0e;
+    }
+
+    .btn-next {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-finish {
+      background-color: #16a34a;
+      color: #ffffff;
+      padding: 11px 24px;
+      font-size: 15px;
+    }
+
+    /* Panel Nomor Soal Kanan Atas */
+    .nav-sidebar {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .nav-sidebar-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .num-btn {
+      height: 38px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background-color: var(--gray-empty);
+      color: #1e293b;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .num-btn.answered {
+      background-color: var(--green-done);
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .num-btn.doubt {
+      background-color: var(--yellow-doubt);
+      border-color: #ca8a04;
+      color: #0f172a;
+    }
+
+    .num-btn.current {
+      background-color: var(--blue-active);
+      border-color: #075985;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.3);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #475569;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* ================= HALAMAN 3: HASIL AKHIR ================= */
+    #resultScreen {
+      display: none;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #e0f2fe 0%, #bae6fd 40%, #f1f5f9 100%);
+    }
+
+    .result-card {
+      background: #ffffff;
+      max-width: 540px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      border-top: 6px solid #16a34a;
+    }
+
+    .result-logo {
+      width: 76px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .result-card h1 {
+      font-size: 28px;
+      color: #16a34a;
+      margin-bottom: 12px;
+    }
+
+    .result-card p.desc {
+      font-size: 16px;
+      color: #1e293b;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .score-display {
+      font-size: 48px;
+      font-weight: bold;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 2px dashed #7dd3fc;
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin: 12px 0 20px 0;
+      display: inline-block;
+      min-width: 200px;
+    }
+
+    .result-meta {
+      text-align: left;
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. HALAMAN AWAL (IDENTITAS & TOKEN) ==================== -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="logo-wrapper">
+        <div class="logo-showcase">
+          <img
+            id="schoolLogoImg"
+            src="LOGO UPT SD NEGERI SUGIHARJO 1 (2).png"
+            alt="Logo UPT SD Negeri Sugiharjo 1"
+            onerror="useFallbackLogo(this)"
+          />
+        </div>
+      </div>
+
+      <div class="title-header">
+        <div class="line-1">UJI COBA TES KEMAMPUAN AKADEMIK (TKA)</div>
+        <div class="line-2">UPT SD NEGERI SUGIHARJO 1</div>
+        <div class="line-3">TAHUN 2027</div>
+      </div>
+
+      <div id="loginError" class="error-alert">
+        Maaf, token yang Anda masukkan salah. Silakan ulangi Kembali.
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="inputNama">Nama Lengkap Peserta</label>
+          <input type="text" id="inputNama" placeholder="Masukkan nama lengkap Anda" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputNisn">NISN</label>
+          <input type="text" id="inputNisn" placeholder="Masukkan Nomor Induk Siswa Nasional" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputToken">Token Ujian</label>
+          <input type="text" id="inputToken" placeholder="Masukkan token ujian" required autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn-primary">Masuk</button>
+      </form>
+    </div>
+
+    <div class="creator-credit">Dibuat oleh: Alfi Nur Faizah</div>
+  </div>
+
+  <!-- ==================== POP-UP KONFIRMASI & PETUNJUK ==================== -->
+  <div id="instructionModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header-row">
+        <img
+          id="modalLogoImg"
